@@ -6,6 +6,7 @@ const EXPIRY_MAP: Record<string, number> = {
   "1h": 3600000,
   "24h": 86400000,
   "3d": 259200000,
+  "7d": 604800000,
   permanent: 0,
 };
 
@@ -15,12 +16,12 @@ export function registerCreateCommand(program: Command) {
     .description("Create a temporary email address")
     .option("--name <name>", "email prefix")
     .option("--domain <domain>", "email domain")
-    .option("--expiry <expiry>", "1h | 24h | 3d | permanent", "1h")
+    .option("--expiry <expiry>", "1h | 24h | 3d | 7d | permanent", "1h")
     .action(async (opts) => {
       const json = program.opts().json;
       const expiryTime = EXPIRY_MAP[opts.expiry];
       if (expiryTime === undefined) {
-        log(`Error: Invalid expiry "${opts.expiry}". Valid: 1h, 24h, 3d, permanent`);
+        log(`Error: Invalid expiry "${opts.expiry}". Valid: 1h, 24h, 3d, 7d, permanent`);
         process.exit(1);
       }
 
